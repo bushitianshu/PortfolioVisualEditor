@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A personal portfolio website with multi-page navigation and visual editing tools to move, resize, rotate, and save design elements across pages.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

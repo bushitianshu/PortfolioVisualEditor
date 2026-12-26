@@ -1,7 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;800&display=swap');
 @import 'tailwindcss';
 
+/* The original faces (PingFang SC, JiangChengHeiTi Italic 300W) could not be resolved for this file;
+   Noto Sans SC is used as the fallback under its own family name. */
+@theme {
+  --font-pf: 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --font-jc: 'Noto Sans SC', sans-serif;
+}
+
 @layer base {
+  body {
+    overflow-x: hidden;
+  }
+
   html {
+    overflow-y: scroll;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -21,4 +34,26 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* Visual editor: every descendant of the canvas must be hit-testable in Edit Mode */
+.edit-mode .canvas,
+.edit-mode .canvas * {
+  pointer-events: auto !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.edit-mode .canvas {
+  touch-action: none;
+  cursor: default;
+}
+.edit-mode .canvas img {
+  -webkit-user-drag: none;
+}
+.edit-mode .canvas [data-overlay],
+.edit-mode .canvas [data-overlay] * {
+  pointer-events: none !important;
+}
+.edit-mode .canvas [data-overlay] [data-handle] {
+  pointer-events: auto !important;
 }
